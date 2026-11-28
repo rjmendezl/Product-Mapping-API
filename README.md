@@ -18,8 +18,11 @@ TechnicalTest/
 ├── TechnicalTest.Infrastructure/
 │   └── Data persistence and external implementations
 │
-└── TechnicalTest.API/
-    └── HTTP endpoints and application entry point
+├── TechnicalTest.API/
+│   └── HTTP endpoints and application entry point
+│
+└── TechnicalTest.Tests/
+    └── Unit and integration tests
 ```
 
 ### Project Responsibilities
@@ -30,6 +33,7 @@ TechnicalTest/
 | **Application** | Defines application use cases, interfaces and coordinates business operations. |
 | **Infrastructure** | Implements persistence, database access and external dependencies. |
 | **API** | Exposes HTTP endpoints and handles incoming requests and responses. |
+| **Tests** | Contains unit and integration tests to verify business rules, application behavior, and API endpoints. |
 
 ### Dependency Flow
 
@@ -42,6 +46,9 @@ flowchart TD
     INF --> APP
     INF --> DOM[Domain]
     APP --> DOM
+    Tests -.-> API
+    Tests -.-> DOM
+    Tests -.-> APP
 ```
 
 The Domain layer has no dependencies on other projects. Infrastructure implements interfaces defined by the Application layer.
