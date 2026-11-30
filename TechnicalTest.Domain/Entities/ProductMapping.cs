@@ -23,6 +23,11 @@ public class ProductMapping
         if (string.IsNullOrWhiteSpace(storeId))
             throw new ArgumentException("Store ID is required.", nameof(storeId));
 
+        if (storeId.Length > 100)
+            throw new ArgumentException(
+                "Store ID cannot exceed 100 characters.",
+                nameof(storeId));
+
         if (!Enum.IsDefined(provider))
             throw new ArgumentException("Invalid delivery provider.", nameof(provider));
 
