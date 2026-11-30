@@ -91,3 +91,6 @@ record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }
+
+// Partial Program class to allow for unit testing of the Program class.
+public partial class Program { }

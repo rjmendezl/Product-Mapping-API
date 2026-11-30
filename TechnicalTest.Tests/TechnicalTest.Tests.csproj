@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
@@ -23,6 +24,7 @@
     <ProjectReference Include="..\TechnicalTest.Domain\TechnicalTest.Domain.csproj" />
     <ProjectReference Include="..\TechnicalTest.Application\TechnicalTest.Application.csproj" />
     <ProjectReference Include="..\TechnicalTest.API\TechnicalTest.API.csproj" />
+    <ProjectReference Include="..\TechnicalTest.Infrastructure\TechnicalTest.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
