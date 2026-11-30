@@ -1,8 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using TechnicalTest.Infrastructure.Persistence;
 using TechnicalTest.Infrastructure.Persistence.Seed;
+using TechnicalTest.API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddApplicationServices();
+builder.Services.AddInfrastructureServices(builder.Configuration);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
