@@ -2,6 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using TechnicalTest.Infrastructure.Persistence;
 using TechnicalTest.Infrastructure.Persistence.Seed;
 using TechnicalTest.API.Extensions;
+using TechnicalTest.API.Middleware;
+using Microsoft.AspNetCore.Mvc;
+using TechnicalTest.API.Contracts.Responses;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,7 +21,25 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Configure the API behavior to return a standardized error response for validation errors.
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var response = new ErrorResponse
+        {
+            ErrorCode = "VALIDATION_ERROR",
+            Message = "One or more validation errors occurred."
+        };
+
+        return new BadRequestObjectResult(response);
+    };
+});
+
 var app = builder.Build();
+
+// Use the global exception handling middleware to catch and handle exceptions globally.
+app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
 
 // Seed the database with initial data
 using (var scope = app.Services.CreateScope())
