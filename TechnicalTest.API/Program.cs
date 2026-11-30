@@ -8,6 +8,9 @@ using TechnicalTest.API.Contracts.Responses;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Register controller services.
+builder.Services.AddControllers();
+
 // Add services to the container.
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
