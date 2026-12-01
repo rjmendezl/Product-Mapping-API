@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TechnicalTest.API/TechnicalTest.API.csproj" />
+  <Project Path="TechnicalTest.Application/TechnicalTest.Application.csproj" />
+  <Project Path="TechnicalTest.Domain/TechnicalTest.Domain.csproj" />
+  <Project Path="TechnicalTest.Infrastructure/TechnicalTest.Infrastructure.csproj" />
+  <Project Path="TechnicalTest.Tests/TechnicalTest.Tests.csproj" />
+</Solution>
