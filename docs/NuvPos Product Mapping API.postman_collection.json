@@ -1,0 +1,387 @@
+{
+  "info": {
+    "_postman_id": "1bace8c7-56cd-42c1-9301-617209675cdc",
+    "name": "NuvPos Product Mapping API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "28948227"
+  },
+  "item": [
+    {
+      "name": "Create Mapping",
+      "item": [
+        {
+          "name": "Create Valid Mapping",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (pm.response.code === 201 && response.id) {",
+                  "    pm.collectionVariables.set(\"mappingId\", response.id);",
+                  "    console.log(\"Saved mappingId:\", response.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"storeId\": \"STORE-1\",\r\n    \"provider\": \"UberEats\",\r\n    \"externalItemId\": \"UE-BURGER-001\",\r\n    \"posProductId\": \"P-100\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicate Mapping",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"storeId\": \"STORE-1\",\r\n    \"provider\": \"UberEats\",\r\n    \"externalItemId\": \"UE-BURGER-001\",\r\n    \"posProductId\": \"P-100\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Nonexistent POS Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeId\": \"STORE-1\",\r\n  \"provider\": \"UberEats\",\r\n  \"externalItemId\": \"UE-BURGER-002\",\r\n  \"posProductId\": \"P-999\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inactive POS Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeId\": \"STORE-1\",\r\n  \"provider\": \"UberEats\",\r\n  \"externalItemId\": \"UE-SALAD-001\",\r\n  \"posProductId\": \"P-104\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Retrieve Mappings",
+      "item": [
+        {
+          "name": "Get Mapping by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings/{{mappingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings",
+                "{{mappingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Mappings With Filters And Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings?storeId=STORE-1&provider=UberEats&page=1&pageSize=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ],
+              "query": [
+                {
+                  "key": "storeId",
+                  "value": "STORE-1"
+                },
+                {
+                  "key": "provider",
+                  "value": "UberEats"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Nonexistent Mapping",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Resolve Mappings",
+      "item": [
+        {
+          "name": "Mapped and Unmapped Products",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeId\": \"STORE-1\",\r\n  \"provider\": \"UberEats\",\r\n  \"externalItemIds\": [\r\n    \"UE-BURGER-001\",\r\n    \"UE-UNKNOWN-001\",\r\n    \"UE-OLD-9\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings",
+                "resolve"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Emtpy Identifiers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeId\": \"STORE-1\",\r\n  \"provider\": \"UberEats\",\r\n  \"externalItemIds\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings",
+                "resolve"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Validation",
+      "item": [
+        {
+          "name": "Invalid Provider",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeId\": \"STORE-1\",\r\n  \"provider\": \"Rappi\",\r\n  \"externalItemId\": \"RAPPI-001\",\r\n  \"posProductId\": \"P-100\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Required Fields",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeId\": \"\",\r\n  \"provider\": \"UberEats\",\r\n  \"externalItemId\": \"\",\r\n  \"posProductId\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "External Item ID Exceeds 100 Characters",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeId\": \"STORE-1\",\r\n  \"provider\": \"UberEats\",\r\n  \"externalItemId\": \"THIS-IS-A-VERY-LONG-EXTERNAL-ITEM-ID-THAT-EXCEEDS-THE-ONE-HUNDRED-CHARACTER-LIMIT-AND-SHOULD-BE-REJECTED-BY-THE-API\",\r\n  \"posProductId\": \"P-100\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product-mappings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-mappings"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "mappingId",
+      "value": ""
+    }
+  ]
+}

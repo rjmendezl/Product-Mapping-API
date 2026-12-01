@@ -9,6 +9,9 @@ La API permite crear y consultar asociaciones de productos, listar registros med
 La solución sigue los principios de **Clean Architecture** y está organizada en proyectos independientes, cada uno con responsabilidades específicas.
 
 ```text
+docs/
+├── API Postman Collection
+│
 TechnicalTest/
 │
 ├── TechnicalTest.Domain/

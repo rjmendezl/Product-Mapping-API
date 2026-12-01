@@ -9,6 +9,9 @@ The API supports creating and retrieving product mappings, listing mappings with
 The solution follows **Clean Architecture** principles and is organized into separate projects, each with a specific responsibility.
 
 ```text
+docs/
+├── API Postman Collection
+│
 TechnicalTest/
 │
 ├── TechnicalTest.Domain/
