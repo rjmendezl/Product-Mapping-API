@@ -112,6 +112,68 @@ La cadena de conexión se encuentra configurada en los archivos de configuració
 Data Source=product-mapping.db
 ```
 
+### Ejecución con Docker
+
+El proyecto incluye un Dockerfile y un archivo compose.yaml para facilitar la construcción y ejecución de la API en contenedores.
+
+La configuración utiliza un build multi-stage para separar el proceso de compilación del entorno de ejecución. Además, utiliza un volumen nombrado de Docker para mantener los datos de SQLite aunque el contenedor sea detenido o recreado.
+
+1 - Construir y ejecutar
+
+Desde la raíz del repositorio, ejecutar:
+
+```
+docker compose up --build
+```
+
+Este comando construye la imagen y levanta el contenedor de la API.
+
+La API estará disponible en:
+
+```
+http://localhost:5250
+```
+
+2 - Ejecutar en segundo plano
+
+Para iniciar los contenedores sin mantener la terminal ocupada:
+
+```
+docker compose up -d
+```
+
+3 - Consultar el estado de los contenedores
+
+```
+docker compose ps
+```
+
+4 - Consultar los logs
+
+```
+docker compose logs -f
+```
+
+5 - Detener los contenedores
+
+```
+docker compose down
+```
+
+**Persistencia de SQLite**
+
+Docker Compose utiliza un volumen nombrado llamado **product-mapping-data**, montado en /app/data dentro del contenedor.
+
+La base de datos se almacena en:
+
+```
+/app/data/product-mapping.db
+```
+
+Esto permite conservar los datos al detener y recrear el contenedor.
+
+**Importante**: `docker compose down` no elimina el volumen. Sin embargo, ejecutar `docker compose down -v` sí elimina los volúmenes asociados y, por lo tanto, también los datos persistidos de SQLite.
+
 ## Endpoints de la API
 
 Todos los endpoints utilizan la ruta base `/api/v1/product-mappings`.
@@ -205,6 +267,21 @@ Las pruebas cubren:
 
 La prueba de integración utiliza una base de datos SQLite en memoria independiente, por lo que no modifica la base de datos utilizada durante el desarrollo.
 
+### Prueba de concurrencia
+
+Se agregó una prueba de integración específica para verificar el comportamiento ante dos solicitudes concurrentes que intentan crear exactamente el mismo mapeo.
+
+La prueba utiliza una base de datos SQLite temporal basada en archivo y envía ambas solicitudes en paralelo.
+
+El resultado esperado es:
+
+- Una solicitud recibe 201 Created.
+- La otra recibe 409 Conflict.
+
+Solamente se persiste un registro para esa combinación de tienda, proveedor y código externo.
+
+Esta prueba permite verificar que el mecanismo de transacciones inmediatas de SQLite evita la creación de mapeos duplicados ante solicitudes concurrentes, sin depender de índices únicos en la base de datos.
+
 ## Decisiones de diseño y supuestos
 
 ### Arquitectura y separación de responsabilidades
@@ -286,6 +363,24 @@ Se seleccionó SQLite para este proyecto por ofrecer persistencia relacional sin
 Se utilizan migraciones de Entity Framework Core para administrar los cambios en el esquema de la base de datos.
 
 Los paquetes de EF Core se mantienen en versiones compatibles entre sí. Además, se utiliza la auditoría de paquetes de NuGet para identificar vulnerabilidades en las dependencias, actualizándolas a versiones corregidas cuando están disponibles.
+
+## Integración continua
+
+El repositorio incluye un workflow de GitHub Actions ubicado en:
+
+```
+.github/workflows/dotnet.yml
+```
+
+El workflow ejecuta automáticamente los siguientes pasos:
+
+1. Checkout del repositorio.
+2. Configuración de .NET 10.
+3. Restauración de dependencias.
+4. Compilación de la solución en configuración Release.
+5. Ejecución de las pruebas automatizadas.
+
+Se ejecuta al realizar push o abrir pull requests dirigidos a las ramas main y development. También puede ejecutarse manualmente desde GitHub Actions.
 
 ## Mejoras futuras
 

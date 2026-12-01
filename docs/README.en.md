@@ -112,6 +112,68 @@ The connection string is configured in the API project's application settings. B
 Data Source=product-mapping.db
 ```
 
+### Running with Docker
+
+The project includes a Dockerfile and a compose.yaml file to simplify building and running the API in containers.
+
+The configuration uses a multi-stage build to separate the compilation process from the runtime environment. It also uses a named Docker volume to preserve SQLite data even when the container is stopped or recreated.
+
+1 - Build and Run
+
+From the repository root, execute:
+
+```
+docker compose up --build
+```
+
+This command builds the image and starts the API container.
+
+The API will be available at:
+
+```
+http://localhost:5250
+```
+
+2 - Run in the Background
+
+To start the containers without keeping the terminal occupied:
+
+```
+docker compose up -d
+```
+
+3 - Check Container Status
+
+```
+docker compose ps
+```
+
+4 - View Logs
+
+```
+docker compose logs -f
+```
+
+5 - Stop the Containers
+
+```
+docker compose down
+```
+
+**SQLite Persistence**
+
+Docker Compose uses a named volume called **product-mapping-data**, mounted at /app/data inside the container.
+
+The database is stored at:
+
+```
+/app/data/product-mapping.db
+```
+
+This allows data to persist when the container is stopped and recreated.
+
+**Important**: docker compose down does not remove the volume. However, running docker compose down -v removes the associated volumes and, consequently, the persisted SQLite data as well.
+
 ## API Endpoints
 
 All endpoints use the `/api/v1/product-mappings` base route.
@@ -205,6 +267,21 @@ The test suite covers:
 
 The integration test uses an isolated in-memory SQLite database, so it does not modify the development database.
 
+### Concurrency Test
+
+A dedicated integration test was added to verify the behavior when two concurrent requests attempt to create exactly the same mapping.
+
+The test uses a temporary file-based SQLite database and sends both requests in parallel.
+
+The expected result is:
+
+- One request receives 201 Created.
+- The other request receives 409 Conflict.
+
+Only one record is persisted for that combination of store, provider, and external product identifier.
+
+This test verifies that SQLite's immediate transaction mechanism prevents duplicate mappings from being created by concurrent requests, without relying on unique indexes in the database.
+
 ## Design Decisions and Assumptions
 
 ### Architecture and separation of responsibilities
@@ -286,6 +363,24 @@ SQLite was selected as the persistence solution for this assessment because it p
 EF Core migrations are used to manage database schema changes.
 
 EF Core packages are kept on compatible versions, and NuGet package auditing is used to identify dependency vulnerabilities. Dependencies are updated to patched servicing releases when available.
+
+## Continuous Integration
+
+The repository includes a GitHub Actions workflow located at:
+
+```
+.github/workflows/dotnet.yml
+```
+
+The workflow automatically executes the following steps:
+
+1. Checks out the repository.
+2. Configures .NET 10.
+3. Restores dependencies.
+4. Builds the solution using the Release configuration.
+5. Runs the automated tests.
+
+It runs whenever code is pushed or pull requests are opened targeting the main and development branches. It can also be triggered manually from GitHub Actions.
 
 ## Possible Improvements
 
